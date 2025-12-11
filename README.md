@@ -30,12 +30,14 @@ Instead of manually reading API documentation and figuring out authentication, e
 api_agent/
 ├── src/
 │   ├── agent/          # Core agent logic and ReAct loop
+│   ├── cli/            # Interactive command-line interface
 │   ├── tools/          # Agent tools (doc fetcher, pattern matcher)
 │   └── generators/     # Code generation modules
 ├── knowledge/          # API registry and integration patterns (JSON)
 ├── templates/          # Jinja2 templates for code generation
 ├── tests/              # Integration and unit tests
-└── examples/           # Example conversations and use cases
+├── examples/           # Example conversations and use cases
+└── agent.py            # Convenience launcher script
 ```
 
 ### Design Principles
@@ -79,15 +81,42 @@ cp .env.example .env
 ### Usage
 
 ```bash
-# Run the agent
-python -m src.main
+# Run the interactive CLI
+python agent.py
 
-# Example queries:
-# - "I want to send SMS messages to users"
-# - "How do I accept credit card payments?"
-# - "Generate code to send Slack notifications"
-# - "Show me how to create GitHub issues programmatically"
+# Or use the full path
+python src/cli/cli.py
 ```
+
+**Example Session:**
+
+```
+You> I want to send SMS messages to users
+
+🤔 Thinking...
+
+╭─ Agent Response ─────────────────────────────╮
+│ I recommend Twilio for SMS messaging...     │
+╰──────────────────────────────────────────────╯
+
+┌─ Generated Code ─────────────────────────────┐
+│ import os                                    │
+│ from twilio.rest import Client              │
+│ ...                                          │
+└───────────────────────────────────────────────┘
+
+You> Tell me more about authentication
+
+You> /help    (show help)
+You> /history (view conversation)
+You> /exit    (exit)
+```
+
+**Example queries:**
+- "I want to send SMS messages to users"
+- "How do I accept credit card payments?"
+- "Generate code to send Slack notifications"
+- "Show me how to create GitHub issues programmatically"
 
 ## 🎓 Supported APIs
 
