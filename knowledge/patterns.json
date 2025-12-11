@@ -1,0 +1,397 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Integration Patterns Knowledge Base - Common patterns for API integrations",
+  "version": "1.0.0",
+  "last_updated": "2025-12-11",
+
+  "description": "This file contains common integration patterns, use case mappings, and best practices. The agent uses this knowledge to understand user intent and recommend appropriate APIs and implementation approaches.",
+
+  "use_case_mappings": [
+    {
+      "use_case": "payment_processing",
+      "description": "Accept payments online, process credit cards, handle subscriptions",
+      "recommended_apis": ["stripe"],
+      "keywords": ["payment", "credit card", "checkout", "billing", "subscription", "charge", "invoice"],
+      "complexity": "medium",
+      "typical_flow": [
+        "Create customer object",
+        "Set up payment method",
+        "Create payment intent or charge",
+        "Handle webhook for payment confirmation",
+        "Error handling for failed payments"
+      ],
+      "common_gotchas": [
+        "Always use idempotency keys for payment operations",
+        "Never store credit card numbers directly",
+        "Handle webhooks for async payment confirmations",
+        "Test thoroughly with test mode before going live",
+        "Implement proper error handling for declined cards"
+      ]
+    },
+
+    {
+      "use_case": "sms_notifications",
+      "description": "Send SMS messages, verification codes, alerts to users",
+      "recommended_apis": ["twilio"],
+      "keywords": ["sms", "text", "message", "notification", "alert", "otp", "verification", "2fa"],
+      "complexity": "low",
+      "typical_flow": [
+        "Initialize Twilio client with credentials",
+        "Prepare message content and recipient number",
+        "Send message via API",
+        "Handle delivery status callbacks (optional)",
+        "Log message SID for tracking"
+      ],
+      "common_gotchas": [
+        "Phone numbers must include country code (E.164 format)",
+        "Trial accounts can only send to verified numbers",
+        "SMS character limits: 160 for GSM, 70 for Unicode",
+        "Consider rate limits and message queuing for bulk sends",
+        "Different pricing for different countries"
+      ]
+    },
+
+    {
+      "use_case": "email_delivery",
+      "description": "Send transactional emails, newsletters, notifications via email",
+      "recommended_apis": ["sendgrid"],
+      "keywords": ["email", "mail", "notification", "newsletter", "transactional", "welcome", "reset password"],
+      "complexity": "low",
+      "typical_flow": [
+        "Set up SendGrid API client",
+        "Prepare email content (subject, body, recipients)",
+        "Optional: Use email templates for consistency",
+        "Send email via API",
+        "Handle delivery events via webhooks (optional)"
+      ],
+      "common_gotchas": [
+        "Set up SPF/DKIM records for better deliverability",
+        "Use templates for consistent branding",
+        "Avoid spam triggers (excessive links, all caps, etc.)",
+        "Handle bounces and unsubscribes properly",
+        "Respect email rate limits on free tier"
+      ]
+    },
+
+    {
+      "use_case": "team_notifications",
+      "description": "Send alerts, notifications, updates to Slack channels",
+      "recommended_apis": ["slack"],
+      "keywords": ["slack", "notification", "alert", "team", "channel", "message", "webhook"],
+      "complexity": "low",
+      "typical_flow": [
+        "Create Slack app and get bot token",
+        "Install app to workspace",
+        "Invite bot to target channel",
+        "Send message using chat.postMessage API",
+        "Optional: Use Block Kit for rich formatting"
+      ],
+      "common_gotchas": [
+        "Bot must be invited to private channels first",
+        "Rate limits are strictly enforced",
+        "Incoming webhooks are simpler for basic notifications",
+        "Block Kit JSON can be complex - use Block Kit Builder",
+        "Handle rate limit errors with exponential backoff"
+      ]
+    },
+
+    {
+      "use_case": "repository_automation",
+      "description": "Automate GitHub workflows, create issues, manage pull requests",
+      "recommended_apis": ["github"],
+      "keywords": ["github", "git", "repository", "issue", "pull request", "automation", "ci", "cd"],
+      "complexity": "medium",
+      "typical_flow": [
+        "Create personal access token with required scopes",
+        "Initialize GitHub API client",
+        "Perform repository operations (create issue, PR, etc.)",
+        "Handle pagination for large result sets",
+        "Respect rate limits"
+      ],
+      "common_gotchas": [
+        "Fine-grained tokens are more secure than classic tokens",
+        "Rate limits are per-token, not per-app",
+        "Search API has stricter rate limits",
+        "Always paginate results for large datasets",
+        "GraphQL API is better for complex queries"
+      ]
+    },
+
+    {
+      "use_case": "user_verification",
+      "description": "Send verification codes for two-factor authentication",
+      "recommended_apis": ["twilio"],
+      "keywords": ["verification", "2fa", "otp", "authenticate", "security", "code"],
+      "complexity": "medium",
+      "typical_flow": [
+        "Generate random verification code",
+        "Store code with expiration in database",
+        "Send code via SMS using Twilio",
+        "User submits code for verification",
+        "Validate code and mark as verified"
+      ],
+      "common_gotchas": [
+        "Codes should expire after 5-10 minutes",
+        "Implement rate limiting to prevent abuse",
+        "Consider Twilio Verify API for production (handles code generation)",
+        "Store codes securely (hashed)",
+        "Implement maximum retry attempts"
+      ]
+    },
+
+    {
+      "use_case": "subscription_management",
+      "description": "Handle recurring billing, subscription plans, upgrades/downgrades",
+      "recommended_apis": ["stripe"],
+      "keywords": ["subscription", "recurring", "billing", "plan", "upgrade", "downgrade", "cancel"],
+      "complexity": "high",
+      "typical_flow": [
+        "Create customer in Stripe",
+        "Set up payment method",
+        "Create subscription with pricing plan",
+        "Handle webhook events (subscription updates, payment failures)",
+        "Implement grace periods and dunning"
+      ],
+      "common_gotchas": [
+        "Always use webhooks - don't rely on API responses alone",
+        "Handle incomplete/past_due subscription statuses",
+        "Implement proper dunning (retry failed payments)",
+        "Prorate when changing plans mid-cycle",
+        "Test edge cases: card expiration, insufficient funds"
+      ]
+    },
+
+    {
+      "use_case": "deployment_notifications",
+      "description": "Notify team when deployments happen, send CI/CD status updates",
+      "recommended_apis": ["slack", "github"],
+      "keywords": ["deployment", "ci", "cd", "build", "release", "pipeline"],
+      "complexity": "medium",
+      "typical_flow": [
+        "Trigger notification from CI/CD pipeline",
+        "Format deployment details (commit, environment, status)",
+        "Send to Slack channel using webhook or bot",
+        "Optional: Update GitHub deployment status",
+        "Include links to logs/monitoring"
+      ],
+      "common_gotchas": [
+        "Don't spam channels - batch updates when possible",
+        "Include actionable information (who, what, where)",
+        "Use threads for deployment progress updates",
+        "Link to relevant resources (logs, PRs, monitoring)",
+        "Different notifications for success vs failure"
+      ]
+    }
+  ],
+
+  "integration_patterns": {
+    "authentication_patterns": {
+      "api_key": {
+        "description": "Simple API key in header or query parameter",
+        "security_level": "medium",
+        "best_practices": [
+          "Store in environment variables, never hardcode",
+          "Use different keys for development and production",
+          "Rotate keys periodically",
+          "Restrict key permissions when possible",
+          "Never commit keys to version control"
+        ],
+        "example_apis": ["stripe", "sendgrid"]
+      },
+      "oauth2": {
+        "description": "OAuth 2.0 flow with access tokens",
+        "security_level": "high",
+        "best_practices": [
+          "Use authorization code flow for web apps",
+          "Store tokens securely (encrypted)",
+          "Implement token refresh logic",
+          "Use PKCE for public clients",
+          "Respect token expiration"
+        ],
+        "example_apis": ["slack", "github"]
+      },
+      "basic_auth": {
+        "description": "HTTP Basic Authentication with username and password",
+        "security_level": "medium",
+        "best_practices": [
+          "Always use HTTPS to prevent credential exposure",
+          "Store credentials in environment variables",
+          "Consider using API keys instead when available",
+          "Implement proper error handling for 401 responses"
+        ],
+        "example_apis": ["twilio"]
+      }
+    },
+
+    "error_handling_patterns": {
+      "retry_with_backoff": {
+        "description": "Retry failed requests with exponential backoff",
+        "when_to_use": "Network errors, rate limits, temporary server issues",
+        "implementation": [
+          "Start with 1 second delay",
+          "Double delay on each retry (1s, 2s, 4s, 8s)",
+          "Maximum 5 retry attempts",
+          "Add jitter to prevent thundering herd",
+          "Don't retry on 4xx client errors (except 429)"
+        ],
+        "code_pattern": "try/except with time.sleep(2**attempt)"
+      },
+      "circuit_breaker": {
+        "description": "Prevent cascading failures by stopping requests after threshold",
+        "when_to_use": "Calling external services, preventing system overload",
+        "implementation": [
+          "Track failure rate over time window",
+          "Open circuit after N consecutive failures",
+          "Reject requests immediately when open",
+          "Half-open after timeout to test recovery",
+          "Close circuit when requests succeed again"
+        ]
+      },
+      "graceful_degradation": {
+        "description": "Provide fallback functionality when API is unavailable",
+        "when_to_use": "Non-critical features, background tasks",
+        "examples": [
+          "Skip sending notification if Slack is down",
+          "Queue email for later if SendGrid fails",
+          "Cache data and serve stale if API is slow",
+          "Show user-friendly error instead of crashing"
+        ]
+      }
+    },
+
+    "code_generation_templates": {
+      "minimal": {
+        "description": "Bare minimum code to make an API call",
+        "includes": ["import statements", "basic authentication", "single API call"],
+        "when_to_use": "Quick prototyping, learning, simple scripts"
+      },
+      "production": {
+        "description": "Production-ready code with all best practices",
+        "includes": [
+          "Environment variable configuration",
+          "Comprehensive error handling",
+          "Logging",
+          "Type hints",
+          "Docstrings",
+          "Retry logic",
+          "Input validation",
+          "Example usage"
+        ],
+        "when_to_use": "Production applications, team projects"
+      },
+      "class_based": {
+        "description": "Object-oriented wrapper around API client",
+        "includes": [
+          "Class with methods for each operation",
+          "Configuration management",
+          "Connection pooling",
+          "Error handling in methods",
+          "Testing interfaces"
+        ],
+        "when_to_use": "Large applications, multiple API operations, testability"
+      }
+    }
+  },
+
+  "best_practices": {
+    "general": [
+      "Always use environment variables for credentials",
+      "Implement proper error handling and logging",
+      "Add rate limiting and retry logic",
+      "Validate inputs before making API calls",
+      "Use type hints for better code quality",
+      "Write comprehensive docstrings",
+      "Include usage examples in code comments",
+      "Test with sandbox/test environments first",
+      "Monitor API usage and set up alerts",
+      "Keep dependencies up to date"
+    ],
+    "security": [
+      "Never log sensitive data (API keys, tokens, PII)",
+      "Use HTTPS for all API communications",
+      "Validate and sanitize all user inputs",
+      "Implement rate limiting to prevent abuse",
+      "Use least-privilege API permissions",
+      "Rotate credentials regularly",
+      "Enable MFA on API provider accounts",
+      "Review API access logs periodically"
+    ],
+    "performance": [
+      "Cache responses when appropriate",
+      "Use connection pooling for multiple requests",
+      "Implement pagination for large datasets",
+      "Use async/await for concurrent requests",
+      "Set appropriate timeouts",
+      "Compress request/response bodies when possible",
+      "Monitor API latency and error rates"
+    ],
+    "maintainability": [
+      "Use official SDKs when available",
+      "Abstract API clients behind interfaces",
+      "Write integration tests with mocked responses",
+      "Document API version dependencies",
+      "Keep API logic separate from business logic",
+      "Use configuration files for API endpoints",
+      "Version control generated code"
+    ]
+  },
+
+  "common_errors": {
+    "authentication_failed": {
+      "symptoms": ["401 Unauthorized", "403 Forbidden"],
+      "common_causes": [
+        "Invalid or expired API key/token",
+        "Missing authentication header",
+        "Incorrect authentication format",
+        "IP not whitelisted",
+        "Insufficient permissions"
+      ],
+      "solutions": [
+        "Verify API key is correct and active",
+        "Check authentication header format matches docs",
+        "Ensure token hasn't expired (refresh if needed)",
+        "Verify API key has required permissions",
+        "Check if IP whitelisting is required"
+      ]
+    },
+    "rate_limit_exceeded": {
+      "symptoms": ["429 Too Many Requests", "Rate limit exceeded errors"],
+      "common_causes": [
+        "Sending requests too quickly",
+        "Burst of traffic exceeds limits",
+        "Shared rate limit across multiple processes"
+      ],
+      "solutions": [
+        "Implement exponential backoff retry",
+        "Respect Retry-After header",
+        "Use request queuing to smooth traffic",
+        "Upgrade API plan if consistently hitting limits",
+        "Cache responses to reduce API calls"
+      ]
+    },
+    "network_errors": {
+      "symptoms": ["Connection timeout", "DNS resolution failed", "Connection refused"],
+      "common_causes": [
+        "Internet connectivity issues",
+        "API service downtime",
+        "Firewall blocking requests",
+        "DNS misconfiguration"
+      ],
+      "solutions": [
+        "Implement retry logic with backoff",
+        "Add timeout parameters to requests",
+        "Check API status page for outages",
+        "Verify firewall/proxy settings",
+        "Implement circuit breaker pattern"
+      ]
+    }
+  },
+
+  "metadata": {
+    "total_use_cases": 8,
+    "total_patterns": 3,
+    "supported_complexity_levels": ["low", "medium", "high"],
+    "pattern_categories": ["authentication", "error_handling", "code_generation"],
+    "usage_notes": "These patterns are designed to guide the agent in generating robust, production-ready code. The agent should adapt these patterns based on specific user requirements and API constraints."
+  }
+}

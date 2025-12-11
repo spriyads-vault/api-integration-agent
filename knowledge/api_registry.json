@@ -1,0 +1,386 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "API Integration Registry - Knowledge Base for API Discovery Agent",
+  "version": "1.0.0",
+  "last_updated": "2025-12-11",
+
+  "description": "This registry contains structured information about supported third-party APIs. Each API entry includes authentication details, documentation links, common use cases, and technical metadata. The agent uses this data to match user intents to appropriate APIs and generate accurate integration code.",
+
+  "apis": [
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "payments",
+      "description": "Complete payment infrastructure for the internet. Handles credit card processing, subscriptions, invoicing, and financial operations.",
+
+      "base_url": "https://api.stripe.com",
+      "docs_url": "https://stripe.com/docs/api",
+      "quickstart_url": "https://stripe.com/docs/development/quickstart",
+
+      "auth": {
+        "type": "api_key",
+        "header": "Authorization",
+        "format": "Bearer {api_key}",
+        "env_var": "STRIPE_API_KEY",
+        "description": "Uses secret API key with Bearer token authentication. Get keys from Stripe Dashboard > Developers > API keys. Use test keys (sk_test_) for development."
+      },
+
+      "use_cases": [
+        "accept credit card payments",
+        "process online payments",
+        "create subscriptions",
+        "recurring billing",
+        "send invoices",
+        "refund payments",
+        "payment webhooks",
+        "checkout sessions",
+        "payment intents",
+        "customer management"
+      ],
+
+      "keywords": [
+        "payment", "credit card", "subscription", "billing", "checkout",
+        "invoice", "refund", "charge", "stripe", "money", "transaction"
+      ],
+
+      "common_endpoints": [
+        {
+          "path": "/v1/payment_intents",
+          "method": "POST",
+          "purpose": "Create a payment intent for accepting payments",
+          "docs": "https://stripe.com/docs/api/payment_intents/create"
+        },
+        {
+          "path": "/v1/customers",
+          "method": "POST",
+          "purpose": "Create a customer object",
+          "docs": "https://stripe.com/docs/api/customers/create"
+        },
+        {
+          "path": "/v1/subscriptions",
+          "method": "POST",
+          "purpose": "Create a subscription",
+          "docs": "https://stripe.com/docs/api/subscriptions/create"
+        }
+      ],
+
+      "sdk": {
+        "python": {
+          "package": "stripe",
+          "install": "pip install stripe",
+          "import": "import stripe"
+        }
+      },
+
+      "rate_limits": {
+        "default": "100 requests per second",
+        "burst": "Allowed with automatic backoff"
+      },
+
+      "complexity": "medium",
+      "popularity": "very_high",
+
+      "notes": "Stripe is the gold standard for payment APIs. Excellent documentation, comprehensive SDKs, and great developer experience. Test mode is completely separate from live mode."
+    },
+
+    {
+      "id": "twilio",
+      "name": "Twilio",
+      "category": "communications",
+      "description": "Cloud communications platform for SMS, voice calls, video, WhatsApp, and other messaging channels.",
+
+      "base_url": "https://api.twilio.com",
+      "docs_url": "https://www.twilio.com/docs/usage/api",
+      "quickstart_url": "https://www.twilio.com/docs/sms/quickstart/python",
+
+      "auth": {
+        "type": "basic_auth",
+        "username_env_var": "TWILIO_ACCOUNT_SID",
+        "password_env_var": "TWILIO_AUTH_TOKEN",
+        "description": "Uses HTTP Basic Authentication with Account SID as username and Auth Token as password. Get credentials from Twilio Console > Account Info."
+      },
+
+      "use_cases": [
+        "send sms messages",
+        "send text messages",
+        "make phone calls",
+        "send verification codes",
+        "two-factor authentication",
+        "sms notifications",
+        "voice calls",
+        "whatsapp messages",
+        "programmable messaging",
+        "call tracking"
+      ],
+
+      "keywords": [
+        "sms", "text", "message", "phone", "call", "twilio", "mobile",
+        "verification", "2fa", "otp", "whatsapp", "voice", "notification"
+      ],
+
+      "common_endpoints": [
+        {
+          "path": "/2010-04-01/Accounts/{AccountSid}/Messages.json",
+          "method": "POST",
+          "purpose": "Send an SMS or MMS message",
+          "docs": "https://www.twilio.com/docs/sms/api/message-resource#create-a-message-resource"
+        },
+        {
+          "path": "/2010-04-01/Accounts/{AccountSid}/Calls.json",
+          "method": "POST",
+          "purpose": "Make an outbound call",
+          "docs": "https://www.twilio.com/docs/voice/api/call-resource#create-a-call-resource"
+        }
+      ],
+
+      "sdk": {
+        "python": {
+          "package": "twilio",
+          "install": "pip install twilio",
+          "import": "from twilio.rest import Client"
+        }
+      },
+
+      "rate_limits": {
+        "default": "Varies by account type and endpoint",
+        "sms": "1 message per second for trial accounts"
+      },
+
+      "complexity": "low",
+      "popularity": "very_high",
+
+      "notes": "Twilio is extremely developer-friendly. Trial accounts can send SMS to verified numbers only. SMS pricing varies by country - check pricing page before going live."
+    },
+
+    {
+      "id": "sendgrid",
+      "name": "SendGrid",
+      "category": "email",
+      "description": "Email delivery service for transactional and marketing emails. Reliable SMTP alternative with delivery analytics.",
+
+      "base_url": "https://api.sendgrid.com",
+      "docs_url": "https://docs.sendgrid.com/api-reference",
+      "quickstart_url": "https://docs.sendgrid.com/for-developers/sending-email/api-getting-started",
+
+      "auth": {
+        "type": "api_key",
+        "header": "Authorization",
+        "format": "Bearer {api_key}",
+        "env_var": "SENDGRID_API_KEY",
+        "description": "Uses API key authentication with Bearer token. Create API keys in SendGrid Dashboard > Settings > API Keys. Recommended to create restricted keys with minimum required permissions."
+      },
+
+      "use_cases": [
+        "send transactional emails",
+        "send marketing emails",
+        "email notifications",
+        "password reset emails",
+        "welcome emails",
+        "email templates",
+        "bulk email sending",
+        "email analytics",
+        "email verification",
+        "newsletter delivery"
+      ],
+
+      "keywords": [
+        "email", "mail", "sendgrid", "smtp", "transactional", "newsletter",
+        "notification", "welcome email", "reset password", "verify email"
+      ],
+
+      "common_endpoints": [
+        {
+          "path": "/v3/mail/send",
+          "method": "POST",
+          "purpose": "Send an email",
+          "docs": "https://docs.sendgrid.com/api-reference/mail-send/mail-send"
+        },
+        {
+          "path": "/v3/templates",
+          "method": "GET",
+          "purpose": "List email templates",
+          "docs": "https://docs.sendgrid.com/api-reference/transactional-templates/retrieve-paged-transactional-templates"
+        }
+      ],
+
+      "sdk": {
+        "python": {
+          "package": "sendgrid",
+          "install": "pip install sendgrid",
+          "import": "from sendgrid import SendGridAPIClient"
+        }
+      },
+
+      "rate_limits": {
+        "default": "Varies by plan (Free: 100 emails/day)",
+        "burst": "Up to 600 requests per minute on paid plans"
+      },
+
+      "complexity": "low",
+      "popularity": "high",
+
+      "notes": "SendGrid has excellent deliverability rates. Always implement proper SPF/DKIM/DMARC records for production use. Free tier is generous for development and small projects."
+    },
+
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "collaboration",
+      "description": "Team communication platform with rich API for sending messages, creating channels, and building integrations.",
+
+      "base_url": "https://slack.com/api",
+      "docs_url": "https://api.slack.com/web",
+      "quickstart_url": "https://api.slack.com/quickstart",
+
+      "auth": {
+        "type": "bearer_token",
+        "header": "Authorization",
+        "format": "Bearer {bot_token}",
+        "env_var": "SLACK_BOT_TOKEN",
+        "description": "Uses OAuth 2.0 bot tokens. Create a Slack App, install to workspace, and copy Bot User OAuth Token (starts with xoxb-). Token permissions (scopes) determine what the bot can do."
+      },
+
+      "use_cases": [
+        "send slack messages",
+        "post notifications to slack",
+        "create slack channels",
+        "slack alerts",
+        "deployment notifications",
+        "error monitoring alerts",
+        "chatbot integration",
+        "slash commands",
+        "interactive messages",
+        "team notifications"
+      ],
+
+      "keywords": [
+        "slack", "message", "notification", "alert", "channel", "chat",
+        "webhook", "bot", "team", "collaboration", "post", "notify"
+      ],
+
+      "common_endpoints": [
+        {
+          "path": "/chat.postMessage",
+          "method": "POST",
+          "purpose": "Send a message to a channel or user",
+          "docs": "https://api.slack.com/methods/chat.postMessage"
+        },
+        {
+          "path": "/conversations.create",
+          "method": "POST",
+          "purpose": "Create a public or private channel",
+          "docs": "https://api.slack.com/methods/conversations.create"
+        },
+        {
+          "path": "/files.upload",
+          "method": "POST",
+          "purpose": "Upload or create a file",
+          "docs": "https://api.slack.com/methods/files.upload"
+        }
+      ],
+
+      "sdk": {
+        "python": {
+          "package": "slack-sdk",
+          "install": "pip install slack-sdk",
+          "import": "from slack_sdk import WebClient"
+        }
+      },
+
+      "rate_limits": {
+        "default": "Tier-based rate limiting (1+ request per second)",
+        "burst": "Allowed with automatic retry-after headers"
+      },
+
+      "complexity": "medium",
+      "popularity": "very_high",
+
+      "notes": "Slack's Block Kit allows rich, interactive messages. For simple notifications, incoming webhooks are easier than bot tokens. Always handle rate limits properly - Slack enforces them strictly."
+    },
+
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "developer_tools",
+      "description": "Platform for version control and collaboration. API provides access to repositories, issues, pull requests, and GitHub Actions.",
+
+      "base_url": "https://api.github.com",
+      "docs_url": "https://docs.github.com/en/rest",
+      "quickstart_url": "https://docs.github.com/en/rest/quickstart",
+
+      "auth": {
+        "type": "token",
+        "header": "Authorization",
+        "format": "Bearer {token}",
+        "env_var": "GITHUB_TOKEN",
+        "description": "Uses Personal Access Tokens (classic or fine-grained). Create tokens at Settings > Developer settings > Personal access tokens. Fine-grained tokens are recommended for better security (repository-specific permissions)."
+      },
+
+      "use_cases": [
+        "create github issues",
+        "create pull requests",
+        "manage repositories",
+        "github automation",
+        "ci/cd integration",
+        "code review automation",
+        "fetch repository data",
+        "list commits",
+        "create releases",
+        "manage github actions"
+      ],
+
+      "keywords": [
+        "github", "git", "repository", "repo", "issue", "pull request", "pr",
+        "commit", "branch", "release", "automation", "ci", "cd", "actions"
+      ],
+
+      "common_endpoints": [
+        {
+          "path": "/repos/{owner}/{repo}/issues",
+          "method": "POST",
+          "purpose": "Create an issue",
+          "docs": "https://docs.github.com/en/rest/issues/issues#create-an-issue"
+        },
+        {
+          "path": "/repos/{owner}/{repo}/pulls",
+          "method": "POST",
+          "purpose": "Create a pull request",
+          "docs": "https://docs.github.com/en/rest/pulls/pulls#create-a-pull-request"
+        },
+        {
+          "path": "/repos/{owner}/{repo}",
+          "method": "GET",
+          "purpose": "Get repository information",
+          "docs": "https://docs.github.com/en/rest/repos/repos#get-a-repository"
+        }
+      ],
+
+      "sdk": {
+        "python": {
+          "package": "PyGithub",
+          "install": "pip install PyGithub",
+          "import": "from github import Github"
+        }
+      },
+
+      "rate_limits": {
+        "default": "5,000 requests per hour for authenticated requests",
+        "unauthenticated": "60 requests per hour",
+        "search": "30 requests per minute for search endpoints"
+      },
+
+      "complexity": "medium",
+      "popularity": "very_high",
+
+      "notes": "GitHub API is RESTful and well-documented. GraphQL API is also available for more complex queries. Rate limits are generous for authenticated requests. Always include User-Agent header in requests."
+    }
+  ],
+
+  "metadata": {
+    "total_apis": 5,
+    "categories": ["payments", "communications", "email", "collaboration", "developer_tools"],
+    "supported_auth_types": ["api_key", "basic_auth", "bearer_token", "token"],
+    "complexity_levels": ["low", "medium", "high"],
+    "usage_notes": "This registry is designed to be easily extensible. To add a new API, follow the same schema structure and ensure all required fields are populated. The agent uses 'keywords' and 'use_cases' arrays for intent matching."
+  }
+}
