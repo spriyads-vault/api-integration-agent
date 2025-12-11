@@ -1,0 +1,51 @@
+# Core Dependencies
+# ==================
+
+# Anthropic Claude API - Our LLM for agent reasoning
+# Provides access to Claude models with tool calling capabilities
+anthropic==0.39.0
+
+# HTTP Requests - For fetching API documentation
+# Industry standard for making HTTP requests in Python
+requests==2.32.3
+
+# HTML Parsing - For extracting content from documentation pages
+# Beautiful Soup is the most popular HTML/XML parser in Python
+beautifulsoup4==4.12.3
+
+# HTML Parser - lxml is faster than Python's built-in html.parser
+# Recommended by Beautiful Soup for production use
+lxml==5.3.0
+
+# Environment Variable Management - For secure API key handling
+# Loads variables from .env file into environment
+python-dotenv==1.0.1
+
+# CLI Interface - For beautiful terminal output
+# Rich provides colored text, tables, progress bars, syntax highlighting
+rich==13.9.4
+
+# Template Engine - For code generation
+# Jinja2 is the industry standard for Python templating
+Jinja2==3.1.4
+
+# Development Dependencies
+# ========================
+
+# Testing Framework - For writing and running tests
+pytest==8.3.4
+
+# Code Formatter - For consistent code style
+# Black is the uncompromising Python code formatter
+black==24.10.0
+
+# Linter - For catching bugs and style issues
+# Flake8 checks PEP 8 compliance and common errors
+flake8==7.1.1
+
+# Type Checker - For static type analysis
+# MyPy ensures type hints are correct
+mypy==1.13.0
+
+# Test Coverage - For measuring test completeness
+pytest-cov==6.0.0
