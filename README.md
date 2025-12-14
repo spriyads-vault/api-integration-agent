@@ -130,32 +130,54 @@ Currently supports 5 popular APIs:
 | **Slack** | Notifications, bot interactions | Bot Token |
 | **GitHub** | Repository management, issues, PRs | Personal Access Token |
 
+## 📚 Documentation
+
+- **[Getting Started](docs/GETTING_STARTED.md)** - Setup and first run (5 minutes)
+- **[Troubleshooting](docs/TROUBLESHOOTING.md)** - Common issues and solutions
+- **[Examples](examples/README.md)** - Code examples and use cases
+- **[Full Documentation](docs/README.md)** - Complete documentation index
+
+### Module Documentation
+
+- [Agent Architecture](src/agent/README.md) - ReAct pattern and design
+- [Claude Integration](src/agent/CLAUDE_INTEGRATION.md) - Claude API details
+- [System Prompts](src/agent/PROMPTS_GUIDE.md) - Prompt engineering
+- [CLI Usage](src/cli/README.md) - Interactive terminal interface
+- [Error Handling](src/utils/ERROR_HANDLING_GUIDE.md) - Error handling patterns
+- [Testing Guide](tests/README.md) - Test suite and coverage
+
 ## 🧪 Development
 
 ### Running Tests
 
 ```bash
 # Run all tests
-pytest
+python run_tests.py
+
+# Run integration tests only
+python run_tests.py --integration
 
 # Run with coverage
-pytest --cov=src tests/
+python run_tests.py --coverage
 
-# Run specific test file
-pytest tests/test_integration.py
+# Fast (skip slow tests)
+python run_tests.py --fast
 ```
 
-### Code Quality
+### Running Examples
 
 ```bash
-# Format code
-black src/ tests/
+# Basic usage
+python examples/basic_usage.py
 
-# Lint code
-flake8 src/ tests/
+# Multi-turn conversation
+python examples/multi_turn_conversation.py
 
-# Type check
-mypy src/
+# Advanced features
+python examples/advanced_usage.py
+
+# Error handling
+python examples/error_handling_demo.py
 ```
 
 ## 📖 How It Works
