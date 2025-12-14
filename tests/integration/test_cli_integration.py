@@ -498,10 +498,10 @@ class TestCLIAgentIntegration:
     @pytest.mark.integration
     def test_cli_handles_agent_errors(self, cli_instance):
         """Test that CLI handles agent errors gracefully."""
-        from src.agent.claude_agent import ClaudeAgentError
+        from src.agent.claude_agent import AgentError
 
         # Mock agent to raise error
-        with patch.object(cli_instance.agent, 'process_request', side_effect=ClaudeAgentError("Test error")):
+        with patch.object(cli_instance.agent, 'process_request', side_effect=AgentError("Test error")):
             with patch.object(cli_instance, '_print_error') as mock_error:
                 cli_instance._handle_request("test")
 

@@ -23,12 +23,12 @@ Example Session:
     $ python src/cli/cli.py
 
     ╭──────────────────────────────────────────────╮
-    │  🤖 API Integration Discovery Agent          │
+    │  API Integration Agent                       │
     ╰──────────────────────────────────────────────╯
 
     You> I want to send SMS messages
 
-    🤔 Thinking...
+    Thinking...
 
     ╭─ Agent Response ─────────────────────────────╮
     │ I recommend Twilio for SMS messaging...     │
@@ -71,7 +71,7 @@ if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
 # Import our agent
-from src.agent.claude_agent import ClaudeAPIAgent, ClaudeAgentError
+from src.agent.claude_agent import ClaudeAPIAgent, AgentError
 
 # Configure logging
 logging.basicConfig(
@@ -105,7 +105,7 @@ class InteractiveCLI:
 
     # Version info
     VERSION = "1.0.0"
-    APP_NAME = "API Integration Discovery Agent"
+    APP_NAME = "API Integration Agent"
 
     # Color scheme (for Rich)
     COLOR_PRIMARY = "cyan"
@@ -249,7 +249,7 @@ class InteractiveCLI:
             # Display response
             self._display_response(response)
 
-        except ClaudeAgentError as e:
+        except AgentError as e:
             # Handle agent-specific errors
             self._print_error(
                 "Agent Error",
@@ -312,9 +312,9 @@ class InteractiveCLI:
         if RICH_AVAILABLE:
             # Rich formatted welcome
             welcome_text = f"""
-[bold cyan]🤖 {self.APP_NAME}[/]
+[bold cyan]{self.APP_NAME}[/]
 
-[dim]Powered by Claude Sonnet 4.5 • Version {self.VERSION}[/]
+[dim]Version {self.VERSION}[/]
 
 [bold]Available Commands:[/]
   • Type your request in natural language
@@ -323,7 +323,7 @@ class InteractiveCLI:
   • [cyan]/clear[/]   - Clear conversation
   • [cyan]/exit[/]    - Exit the agent
 
-[bold green]💡 Quick Start:[/]
+[bold green]Quick Start:[/]
   Try: "I want to send SMS messages"
   Or:  "Help me integrate payment processing"
 """
@@ -341,7 +341,7 @@ class InteractiveCLI:
         else:
             # Plain text welcome
             print("\n" + "=" * 60)
-            print(f"  🤖 {self.APP_NAME}")
+            print(f"  {self.APP_NAME}")
             print(f"  Version {self.VERSION}")
             print("=" * 60)
             print("\nAvailable Commands:")
@@ -604,9 +604,9 @@ The agent maintains context, so you can have natural conversations!
         This provides feedback to the user that their request is being processed.
         """
         if RICH_AVAILABLE:
-            self.console.print(f"\n[bold {self.COLOR_WARNING}]🤔 Thinking...[/]\n")
+            self.console.print(f"\n[bold {self.COLOR_WARNING}]Thinking...[/]\n")
         else:
-            print("\n🤔 Thinking...\n")
+            print("\nThinking...\n")
 
     def _print_success(self, message: str) -> None:
         """Print a success message."""

@@ -22,7 +22,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from src.agent.claude_agent import ClaudeAPIAgent, ClaudeAgentError
+from src.agent.claude_agent import ClaudeAPIAgent, AgentError
 from src.utils.exceptions import ValidationError, APIError
 from src.utils.validators import validate_user_query, validate_api_key
 
@@ -39,8 +39,8 @@ def demo_validation_errors():
     try:
         validate_user_query("")
     except ValidationError as e:
-        print(f"   ❌ Error: {e.message}")
-        print(f"   💡 Suggestion: {e.suggestion}")
+        print(f"   Error: {e.message}")
+        print(f"   Suggestion: {e.suggestion}")
 
     # Example 2: Query too long
     print("\n2. Query too long:")
@@ -48,16 +48,16 @@ def demo_validation_errors():
     try:
         validate_user_query(long_query, max_length=1000)
     except ValidationError as e:
-        print(f"   ❌ Error: {e.message}")
-        print(f"   💡 Suggestion: {e.suggestion}")
+        print(f"   Error: {e.message}")
+        print(f"   Suggestion: {e.suggestion}")
 
     # Example 3: Invalid API key
     print("\n3. Invalid API key:")
     try:
         validate_api_key("invalid", key_name="ANTHROPIC_API_KEY")
     except ValidationError as e:
-        print(f"   ❌ Error: {e.message}")
-        print(f"   💡 Suggestion: {e.suggestion}")
+        print(f"   Error: {e.message}")
+        print(f"   Suggestion: {e.suggestion}")
 
     print("\n✅ Validation catches problems early before they cause crashes!")
 

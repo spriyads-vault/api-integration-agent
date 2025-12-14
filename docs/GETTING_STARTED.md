@@ -52,7 +52,7 @@ pip install -r requirements.txt
 ```
 
 This installs:
-- `anthropic` - Claude API client
+- `anthropic` - API client
 - `requests` - HTTP requests
 - `beautifulsoup4` - Documentation parsing
 - `jinja2` - Code generation
@@ -93,9 +93,9 @@ You'll see:
 ```
 ╭──────────────────────────────────────────────────────────╮
 │                                                          │
-│  🤖 API Integration Discovery Agent                     │
+│  API Integration Agent                                   │
 │                                                          │
-│  Powered by Claude • v1.0.0                             │
+│  v1.0.0                                                  │
 │                                                          │
 ╰──────────────────────────────────────────────────────────╯
 
@@ -474,4 +474,4 @@ Now that you're set up:
 3. **Read the Guides** - Dive deeper into features
 4. **Build Something** - Integrate an API into your project!
 
-**Happy integrating!** 🚀
+**Happy integrating!**

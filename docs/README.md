@@ -1,12 +1,12 @@
 # Documentation
 
-Comprehensive documentation for the API Integration Discovery Agent.
+Documentation for the API Integration Agent.
 
 ## Quick Links
 
-- **[Getting Started](GETTING_STARTED.md)** - Setup and first run (5 minutes)
-- **[Troubleshooting](TROUBLESHOOTING.md)** - Common issues and solutions
-- **[Examples](../examples/README.md)** - Code examples and use cases
+- **[Getting Started](GETTING_STARTED.md)** - Setup and first run
+- **[Troubleshooting](TROUBLESHOOTING.md)** - Common issues
+- **[Examples](../examples/README.md)** - Code examples
 
 ## Documentation Structure
 
@@ -18,17 +18,11 @@ docs/
 
 Additional docs in modules:
 ├── src/agent/
-│   ├── README.md                  # Agent architecture
-│   ├── PROMPTS_GUIDE.md          # System prompts explained
-│   └── CLAUDE_INTEGRATION.md      # Claude API integration
+│   └── README.md                  # Agent architecture
 ├── src/cli/
 │   └── README.md                  # CLI usage
-├── src/utils/
-│   └── ERROR_HANDLING_GUIDE.md    # Error handling patterns
-├── tests/
-│   └── README.md                  # Testing guide
-└── examples/
-    └── README.md                  # Example scripts
+└── tests/
+    └── README.md                  # Testing guide
 ```
 
 ## Documentation by Topic
@@ -63,8 +57,6 @@ Additional docs in modules:
 
 **Agent Design:**
 - [src/agent/README.md](../src/agent/README.md) - Agent architecture and ReAct pattern
-- [src/agent/CLAUDE_INTEGRATION.md](../src/agent/CLAUDE_INTEGRATION.md) - Claude API integration
-- [src/agent/PROMPTS_GUIDE.md](../src/agent/PROMPTS_GUIDE.md) - System prompts explained
 
 **Components:**
 - Pattern Matcher - Intent to API matching
@@ -136,11 +128,9 @@ python run_tests.py --coverage
 
 ### Advanced
 
-1. **Read:** [src/agent/CLAUDE_INTEGRATION.md](../src/agent/CLAUDE_INTEGRATION.md)
-2. **Read:** [src/utils/ERROR_HANDLING_GUIDE.md](../src/utils/ERROR_HANDLING_GUIDE.md)
-3. **Run:** `python examples/advanced_usage.py`
-4. **Study:** [tests/README.md](../tests/README.md)
-5. **Build:** Your own integration
+1. **Run:** `python examples/advanced_usage.py`
+2. **Study:** [tests/README.md](../tests/README.md)
+3. **Build:** Your own integration
 
 ## Key Concepts
 
@@ -165,7 +155,7 @@ The agent has three tools:
 - **doc_fetcher**: Retrieve API documentation
 - **code_generator**: Generate production code
 
-**Learn more:** [src/agent/CLAUDE_INTEGRATION.md](../src/agent/CLAUDE_INTEGRATION.md)
+**Learn more:** [src/agent/README.md](../src/agent/README.md)
 
 ### Conversation Context
 
@@ -188,11 +178,9 @@ Comprehensive error handling with:
 - Input validation
 - User-friendly messages
 
-**Learn more:** [src/utils/ERROR_HANDLING_GUIDE.md](../src/utils/ERROR_HANDLING_GUIDE.md)
-
 ## API Reference
 
-### ClaudeAPIAgent
+### APIAgent
 
 Main agent class for processing requests.
 
@@ -200,12 +188,7 @@ Main agent class for processing requests.
 from src.agent.claude_agent import ClaudeAPIAgent
 
 # Create agent
-agent = ClaudeAPIAgent(
-    api_key=None,              # Or set ANTHROPIC_API_KEY env var
-    model="claude-sonnet-4-5-20250929",
-    max_tokens=4096,
-    max_iterations=10
-)
+agent = ClaudeAPIAgent()
 
 # Process request
 response = agent.process_request(user_query)
@@ -216,8 +199,6 @@ history = agent.get_conversation_history()
 # Clear history
 agent.clear_history()
 ```
-
-**Learn more:** [src/agent/CLAUDE_INTEGRATION.md](../src/agent/CLAUDE_INTEGRATION.md)
 
 ### Tools
 
@@ -259,21 +240,6 @@ from src.agent.claude_agent import ClaudeAPIAgent
 agent = ClaudeAPIAgent()
 response = agent.process_request("I want to send SMS")
 print(response)
-```
-
-### Multi-Turn Conversation
-
-```python
-agent = ClaudeAPIAgent()
-
-# Initial request
-response1 = agent.process_request("I want to accept payments")
-
-# Follow-up (agent has context)
-response2 = agent.process_request("How do I handle webhooks?")
-
-# Another follow-up
-response3 = agent.process_request("Show me refund logic")
 ```
 
 ### Error Handling
@@ -336,12 +302,6 @@ Want to extend the agent?
 
 ## Resources
 
-**External:**
-- [Claude API Documentation](https://docs.anthropic.com/)
-- [Tool Use Guide](https://docs.anthropic.com/claude/docs/tool-use)
-- [Anthropic Cookbook](https://github.com/anthropics/anthropic-cookbook)
-
-**Internal:**
 - [Main README](../README.md)
 - [Examples](../examples/)
 - [Tests](../tests/)
@@ -399,7 +359,5 @@ pip install -r requirements.txt
 ```
 
 ---
-
-**Happy coding!** 🚀
 
 For questions, issues, or contributions, see the main [README](../README.md).

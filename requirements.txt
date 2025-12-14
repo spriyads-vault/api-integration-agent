@@ -1,8 +1,8 @@
 # Core Dependencies
 # ==================
 
-# Anthropic Claude API - Our LLM for agent reasoning
-# Provides access to Claude models with tool calling capabilities
+# Anthropic API - LLM for agent reasoning
+# Provides access to language models with tool calling capabilities
 anthropic==0.39.0
 
 # HTTP Requests - For fetching API documentation

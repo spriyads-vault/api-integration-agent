@@ -1,17 +1,15 @@
 """
-Claude-Powered API Integration Agent
+API Integration Agent
 
-This module extends the base agent with Claude API integration for true LLM reasoning.
-It replaces rule-based decision making with Claude's intelligent reasoning capabilities.
+This module provides the core agent with LLM integration for intelligent reasoning.
+It uses advanced language models for natural decision making capabilities.
 
 Key Features:
-- Claude API for natural language reasoning
+- LLM API for natural language reasoning
 - Tool calling for dynamic tool usage
-- Conversation management with Claude's message format
+- Conversation management with message format
 - Streaming support for real-time responses
 - Comprehensive error handling for API failures
-
-This is the Step 8 enhancement that brings the agent to life!
 
 Example usage:
     >>> agent = ClaudeAPIAgent(api_key="your-key")
@@ -49,28 +47,28 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-class ClaudeAgentError(Exception):
-    """Custom exception for Claude agent errors."""
+class AgentError(Exception):
+    """Custom exception for agent errors."""
     pass
 
 
 class ClaudeAPIAgent:
     """
-    API Integration Agent powered by Claude.
+    API Integration Agent powered by LLM.
 
-    This agent uses Claude's advanced reasoning capabilities to:
+    This agent uses advanced reasoning capabilities to:
     1. Understand user intent
     2. Decide which tools to use
     3. Process tool results
     4. Generate comprehensive responses
 
-    The agent implements the ReAct pattern with Claude making all decisions.
+    The agent implements the ReAct pattern with intelligent decision making.
 
     Attributes:
         client: Anthropic API client
-        model: Claude model to use
+        model: LLM model to use
         max_tokens: Maximum tokens for responses
-        conversation_history: Full conversation with Claude
+        conversation_history: Full conversation history
         tools: Available tool functions
         system_prompt: Prompt defining agent behavior
     """
@@ -83,11 +81,11 @@ class ClaudeAPIAgent:
         max_iterations: int = 10
     ):
         """
-        Initialize the Claude-powered agent.
+        Initialize the agent.
 
         Args:
             api_key: Anthropic API key (or set ANTHROPIC_API_KEY env var)
-            model: Claude model to use
+            model: Model to use
             max_tokens: Maximum tokens for responses
             max_iterations: Maximum ReAct loop iterations
 
@@ -125,7 +123,7 @@ class ClaudeAPIAgent:
         }
 
         logger.info(
-            f"Claude Agent initialized: model={model}, "
+            f"Agent initialized: model={model}, "
             f"max_tokens={max_tokens}, prompt_version={self.prompt_version}"
         )
 
@@ -161,7 +159,7 @@ class ClaudeAPIAgent:
         """
         Execute a tool and return its result.
 
-        This is called when Claude requests a tool use.
+        This is called when the agent requests a tool use.
 
         Args:
             tool_name: Name of the tool to execute
@@ -171,7 +169,7 @@ class ClaudeAPIAgent:
             Tool execution result
 
         Raises:
-            ClaudeAgentError: If tool execution fails
+            AgentError: If tool execution fails
         """
         logger.info(f"Executing tool: {tool_name} with input: {tool_input}")
 
@@ -192,7 +190,7 @@ class ClaudeAPIAgent:
                 return result
 
             else:
-                raise ClaudeAgentError(f"Unknown tool: {tool_name}")
+                raise AgentError(f"Unknown tool: {tool_name}")
 
         except Exception as e:
             logger.error(f"Tool execution failed: {e}", exc_info=True)
@@ -205,9 +203,9 @@ class ClaudeAPIAgent:
 
     def _format_tool_result(self, result: Dict[str, Any]) -> str:
         """
-        Format tool result for Claude.
+        Format tool result for the agent.
 
-        Converts our structured tool results into text that Claude can understand.
+        Converts our structured tool results into text that the agent can understand.
 
         Args:
             result: Tool execution result
@@ -217,8 +215,8 @@ class ClaudeAPIAgent:
         """
         import json
 
-        # Convert result to JSON string for Claude
-        # Claude understands structured data best in JSON format
+        # Convert result to JSON string for the agent
+        # Agent understands structured data best in JSON format
         try:
             return json.dumps(result, indent=2, default=str)
         except Exception as e:
@@ -256,12 +254,12 @@ class ClaudeAPIAgent:
         Returns:
             Agent's response string
 
-        The ReAct loop with Claude:
-            1. Send user request + conversation to Claude
-            2. Claude decides: use tool or respond
-            3. If tool use: execute tool, send result back to Claude
+        The ReAct loop:
+            1. Send user request + conversation to the agent
+            2. Agent decides: use tool or respond
+            3. If tool use: execute tool, send result back to the agent
             4. If response: return to user
-            5. Repeat until Claude finishes (max: max_iterations)
+            5. Repeat until agent finishes (max: max_iterations)
         """
         logger.info(f"Processing request: '{user_request}'")
 
@@ -273,12 +271,12 @@ class ClaudeAPIAgent:
             {"role": "user", "content": user_request}
         ]
 
-        # ReAct loop with Claude
+        # ReAct loop
         for iteration in range(self.max_iterations):
-            logger.info(f"Claude ReAct iteration {iteration + 1}/{self.max_iterations}")
+            logger.info(f"ReAct iteration {iteration + 1}/{self.max_iterations}")
 
             try:
-                # Call Claude API
+                # Call API
                 response = self.client.messages.create(
                     model=self.model,
                     max_tokens=self.max_tokens,
@@ -287,9 +285,9 @@ class ClaudeAPIAgent:
                     messages=self.current_messages
                 )
 
-                logger.info(f"Claude response: stop_reason={response.stop_reason}")
+                logger.info(f"API response: stop_reason={response.stop_reason}")
 
-                # Add Claude's response to messages
+                # Add response to messages
                 self.current_messages.append({
                     "role": "assistant",
                     "content": response.content
@@ -297,20 +295,20 @@ class ClaudeAPIAgent:
 
                 # Check stop reason
                 if response.stop_reason == "end_turn":
-                    # Claude finished - extract text response
+                    # Agent finished - extract text response
                     response_text = self._extract_text_from_response(response)
                     self._add_to_history('assistant', response_text)
                     logger.info("Request processing complete")
                     return response_text
 
                 elif response.stop_reason == "tool_use":
-                    # Claude wants to use tools
+                    # Agent wants to use tools
                     tool_uses = [
                         block for block in response.content
                         if block.type == "tool_use"
                     ]
 
-                    logger.info(f"Claude requested {len(tool_uses)} tool use(s)")
+                    logger.info(f"Agent requested {len(tool_uses)} tool use(s)")
 
                     # Execute all requested tools
                     tool_results = []
@@ -321,7 +319,7 @@ class ClaudeAPIAgent:
                             tool_use.input
                         )
 
-                        # Format result for Claude
+                        # Format result for agent
                         formatted_result = self._format_tool_result(result)
 
                         # Add to tool results
